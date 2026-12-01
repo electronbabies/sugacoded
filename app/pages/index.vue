@@ -1,9 +1,16 @@
+<script setup lang="ts">
+definePageMeta({
+  title: 'SugaCoded — Senior full-stack & backend engineer',
+  description: 'The independent practice of a senior full-stack/backend engineer with 20+ years of experience. PHP, Laravel, MySQL, JavaScript, Vue, Nuxt and TypeScript. Open to employment and contract opportunities.'
+})
+</script>
+
 <template>
   <div class="home">
     <section class="hero">
       <div class="site-container hero__inner">
         <div class="hero__content">
-          <span class="hero__eyebrow">Independent senior software engineer</span>
+          <span class="hero__eyebrow">Senior full-stack / backend engineer</span>
 
           <h1 class="hero__title">
             Software should solve problems,
@@ -11,9 +18,19 @@
           </h1>
 
           <p class="hero__description">
-            SugaCoded builds and maintains SaaS products, focused applications,
-            and practical business websites — with a focus on clarity,
-            usefulness, and the people actually using them.
+            I’m the engineer behind SugaCoded, with <strong>20+ years of software
+              development experience</strong>. I architect, build, debug, and maintain
+            substantial applications — from databases and APIs to the interfaces
+            people use.
+          </p>
+
+          <p class="hero__stack">
+            <span>Core stack</span>
+            PHP · Laravel · MySQL · JavaScript · Vue · Nuxt · TypeScript
+          </p>
+
+          <p class="hero__availability">
+            Available for senior engineering employment and focused contract opportunities.
           </p>
 
           <div class="hero__actions">
@@ -21,14 +38,14 @@
               href="#work"
               class="button button--primary"
             >
-              See the work
+              Explore engineering work
             </a>
 
             <a
               href="#contact"
               class="button button--text"
             >
-              Get in touch
+              Discuss an opportunity
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -59,7 +76,31 @@
           </h2>
         </header>
 
-        <article class="featured-project">
+        <nav
+          class="project-index"
+          aria-label="Jump to a project"
+        >
+          <a href="#langlife">
+            <strong>LangLife <span aria-hidden="true">↓</span></strong>
+            <span>Android, API &amp; study interface</span>
+            <small>In development</small>
+          </a>
+          <a href="#vimcode">
+            <strong>VimCode <span aria-hidden="true">↓</span></strong>
+            <span>Native tooling &amp; reliability</span>
+            <small>In development · Case study available</small>
+          </a>
+          <a href="#reviewly">
+            <strong>Reviewly.ai <span aria-hidden="true">↓</span></strong>
+            <span>Review-management SaaS</span>
+            <small>Live product</small>
+          </a>
+        </nav>
+
+        <article
+          id="langlife"
+          class="featured-project"
+        >
           <figure class="featured-project__preview">
             <div class="featured-project__visual featured-project__visual--image">
               <img
@@ -135,7 +176,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link"
-                aria-label="View the LangLife product preview"
+                aria-label="View product preview for LangLife"
               >
                 View product preview
                 <span aria-hidden="true">→</span>
@@ -143,28 +184,32 @@
             </div>
           </div>
         </article>
-        <article class="project-card project-card--castcue">
+        <article
+          id="vimcode"
+          class="project-card project-card--vimcode"
+        >
           <div class="project-card__content">
             <div class="project-card__meta">
               <span class="project-number">02</span>
             </div>
 
-            <h3>CastCue</h3>
+            <h3>VimCode</h3>
 
             <p class="project-card__lead">
-              Should I fish this spot, and when?
+              Use AI to become more productive. Use VimCode to keep your skills sharp.
             </p>
 
             <p class="project-card__description">
-              An Android fishing app in development, bringing together environmental
-              conditions, scoring, tides, and hourly forecasts from providers including
-              Open-Meteo and NOAA. It scores conditions, not catch probability.
+              A Neovim-native developer training platform in active development.
+              The working internal build offers four PHP editing challenges,
+              validates submitted code, and saves local results with Bronze/Silver
+              feedback and challenge history.
             </p>
 
             <p class="project-card__description">
-              Browse Fishing Locations and Spots, create and name personal Spots on
-              a map, and return to locally saved places. Light/Dark appearance and
-              location-specific data coverage support its coastal-first outlook.
+              A Laravel/MySQL API and Nuxt web companion provide accounts,
+              challenge discovery, and progress reporting from uploaded summaries.
+              Native practice works independently of the web platform.
             </p>
 
             <div class="project-card__footer">
@@ -175,62 +220,130 @@
 
               <div class="project-card__tags">
                 <span>
-                  <Icon name="i-simple-icons-android" />
-                  Android
+                  <Icon name="i-simple-icons-neovim" />
+                  Neovim / Lua
                 </span>
 
                 <span>
-                  <Icon name="i-lucide-plug" />
-                  Environmental APIs
+                  <Icon name="i-simple-icons-laravel" />
+                  Laravel
                 </span>
 
                 <span>
-                  <Icon name="i-lucide-chart-no-axes-combined" />
-                  Environmental Scoring
+                  <Icon name="i-simple-icons-mysql" />
+                  MySQL
                 </span>
 
                 <span>
-                  <Icon name="i-lucide-map-pin" />
-                  Personal Spot Maps
+                  <Icon name="i-simple-icons-nuxtdotjs" />
+                  Nuxt 4 / Vue 3
+                </span>
+
+                <span>
+                  <Icon name="i-simple-icons-typescript" />
+                  TypeScript
                 </span>
               </div>
 
-              <a
-                href="https://castcue.sugacoded.app"
-                target="_blank"
-                rel="noopener noreferrer"
+              <NuxtLink
+                to="/work/vimcode"
                 class="project-link"
-                aria-label="View the CastCue product preview"
               >
-                View product preview
+                Read VimCode case study
                 <span aria-hidden="true">→</span>
-              </a>
+              </NuxtLink>
             </div>
+
+            <details class="project-engineering">
+              <summary>Explore VimCode engineering</summary>
+
+              <h4>The engineering problem</h4>
+              <p>
+                Keep practice inside the real editor while making results reliable
+                across further edits, failed saves, and restarts. This brings
+                together editor lifecycle management, persistence, API design,
+                and an authenticated web interface.
+              </p>
+
+              <h4>Decisions that matter</h4>
+              <ul>
+                <li>
+                  Validate a frozen submission against a versioned challenge.
+                  The current validator checks exact text and preserved files,
+                  independently of the editing commands used.
+                </li>
+                <li>
+                  Save asynchronously and distinguish a correct result from a
+                  confirmed save. Retries retain the original attempt rather
+                  than grading newer edits.
+                </li>
+                <li>
+                  Use shared contracts across Lua, PHP, and TypeScript. The API
+                  scopes records to the authenticated account and preserves
+                  original results and award policies.
+                </li>
+              </ul>
+
+              <h4>Verification</h4>
+              <p>
+                Native validation, four-challenge catalog, and real-store restart
+                checks passed on 23 November 2026, including injected save failures
+                and delayed callbacks. Separate API/web verification reports record
+                MySQL concurrency tests and real-browser authentication, history,
+                account isolation, and deletion checks.
+              </p>
+
+              <h4>Still in development</h4>
+              <p>
+                Automatic native sync, language and framework mastery, comprehension
+                and engineering-judgment assessment, AI-assisted weakness detection
+                and challenge generation, context-aware Vim coaching, coding-specific
+                keyboard training, adaptive retention, and richer achievements are
+                planned. Current awards describe task completion and recorded
+                in-app assistance; they do not establish proficiency.
+              </p>
+            </details>
           </div>
 
           <div class="project-card__preview">
             <div class="project-card__meta project-card__meta--subtitle">
-              <span>Android Fishing Application</span>
+              <span>Neovim-native developer practice</span>
             </div>
 
-            <figure class="castcue-preview">
-              <div class="castcue-preview__phone">
-                <img
-                  src="/castcue-hourly-dark.webp"
-                  alt="CastCue hourly forecast showing a 55 Fair condition score alongside wind, temperature, pressure, and marine guidance."
-                  width="805"
-                  height="1350"
-                  loading="lazy"
-                  decoding="async"
-                >
+            <figure class="vimcode-architecture">
+              <div class="vimcode-architecture__native">
+                <span class="vimcode-architecture__label">Local practice · Lua</span>
+                <h4>Real Neovim. Your editing workflow.</h4>
+                <ol>
+                  <li>Choose a versioned challenge</li>
+                  <li>Edit and validate a frozen submission</li>
+                  <li>Save the result and revisit local history</li>
+                </ol>
               </div>
 
-              <figcaption>Android development preview · Example conditions</figcaption>
+              <div class="vimcode-architecture__companion">
+                <span class="vimcode-architecture__label">Web companion · Internal foundation</span>
+                <p><strong>Nuxt 4 / Vue 3 / TypeScript</strong><br>Challenge discovery, accounts, recorded progress</p>
+                <p class="vimcode-architecture__boundary">
+                  <span aria-hidden="true">↕</span> Versioned HTTP contract
+                </p>
+                <p><strong>Laravel API / MySQL</strong><br>Authentication, account-scoped history, deletion</p>
+              </div>
+
+              <p class="vimcode-architecture__note">
+                Web/API integration is implemented. Automatic synchronization
+                from Neovim is planned; signing in does not upload local history.
+              </p>
+
+              <figcaption>Architecture overview · In-development implementation</figcaption>
             </figure>
           </div>
         </article>
         <div class="project-list">
-          <article class="project-card">
+          <article
+            id="social-rotation"
+            class="project-card"
+          >
             <div class="project-card__meta">
               <span class="project-number">03</span>
               <span>Social Media Automation</span>
@@ -277,7 +390,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link"
-                aria-label="Sign in to Social Rotation"
+                aria-label="Product sign-in for Social Rotation"
               >
                 Product sign-in
                 <span aria-hidden="true">→</span>
@@ -285,13 +398,16 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article
+            id="reviewly"
+            class="project-card"
+          >
             <div class="project-card__meta">
               <span class="project-number">04</span>
               <span>Review Management SaaS</span>
             </div>
 
-            <h3>Reviewly</h3>
+            <h3>Reviewly.ai</h3>
 
             <p>
               A Google review-management SaaS with SMS feedback requests, QR and NFC
@@ -332,7 +448,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link"
-                aria-label="Visit Reviewly"
+                aria-label="Visit product site for Reviewly.ai"
               >
                 Visit product site
                 <span aria-hidden="true">→</span>
@@ -358,15 +474,15 @@
 
         <div class="about__content">
           <p class="about__lead">
-            SugaCoded is the independent full-stack practice of a senior software
-            engineer, built around a simple idea: understand the problem first,
-            then write the software.
+            SugaCoded is my independent engineering practice, built around a simple
+            idea: understand the problem first, then write the software.
           </p>
 
           <p>
-            With 20 years of professional experience, the work spans Laravel and PHP
-            backends, Nuxt and Vue frontends, APIs, automation, third-party integrations,
-            background processing, and the infrastructure that keeps products running.
+            Across 20+ years of software development, my work spans PHP and Laravel
+            backends, MySQL and relational data design, JavaScript, Vue, Nuxt and
+            TypeScript interfaces, APIs, authentication, third-party integrations,
+            background processing, and Linux infrastructure.
           </p>
 
           <p>
@@ -433,7 +549,7 @@
     >
       <div class="site-container contact__inner">
         <div>
-          <span class="contact__eyebrow">Have something to build?</span>
+          <span class="contact__eyebrow">A role to fill? A product to build?</span>
 
           <h2>
             Build something
@@ -443,8 +559,9 @@
 
         <div class="contact__action">
           <p>
-            SugaCoded is available for contract product development, feature work,
-            maintenance and cleanup, and focused business websites.
+            I’m available for senior full-stack/backend engineering employment and
+            focused contract opportunities. Let’s talk about your team, your product,
+            or the system you need to improve.
           </p>
 
           <a

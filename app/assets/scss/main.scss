@@ -45,6 +45,32 @@ a {
   text-decoration: none;
 }
 
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--sc-green);
+  outline-offset: 4px;
+}
+
+main :where(section[id], article[id]) {
+  scroll-margin-top: 2rem;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  background: var(--sc-green-dark);
+  color: #fff;
+  transform: translateY(calc(-100% - 2rem));
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -244,6 +270,36 @@ img {
   color: var(--sc-text-muted);
   font-size: 1.1rem;
   line-height: 1.75;
+
+  strong {
+    color: var(--sc-text);
+    font-weight: 600;
+  }
+}
+
+.hero__stack {
+  max-width: 39rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+
+  span {
+    display: block;
+    color: var(--sc-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.hero__availability {
+  max-width: 39rem;
+  margin: 1.25rem 0 0;
+  color: var(--sc-green-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
 .hero__actions {
@@ -360,6 +416,52 @@ img {
   grid-template-columns: minmax(0, 1.15fr) minmax(min(20rem, 45%), 0.85fr);
   gap: clamp(4rem, 8vw, 8rem);
   align-items: center;
+}
+
+.project-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 4rem;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sc-border);
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    &:hover {
+      border-color: var(--sc-green);
+      background: var(--sc-bg);
+    }
+  }
+
+  strong {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--sc-green-dark);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  small {
+    margin-top: auto;
+    color: var(--sc-text-muted);
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .project-index {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
 }
 
 .featured-project__preview {
@@ -566,7 +668,7 @@ img {
   }
 }
 
-.project-card--castcue {
+.project-card--vimcode {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: start;
@@ -607,8 +709,124 @@ img {
   min-width: 0;
 }
 
-.project-card--castcue + .project-list {
+.project-card--vimcode + .project-list {
   margin-top: 0;
+}
+
+.project-engineering {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--sc-border);
+  color: var(--sc-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+
+  summary {
+    padding: 1rem 0;
+    color: var(--sc-green-dark);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--sc-green);
+      outline-offset: 3px;
+    }
+  }
+
+  h4 {
+    margin: 1rem 0 0.5rem;
+    color: var(--sc-text);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  li + li {
+    margin-top: 0.75rem;
+  }
+}
+
+.vimcode-architecture {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--sc-border);
+  border-radius: 0.4rem;
+  background: var(--sc-bg);
+  line-height: 1.6;
+
+  h4 {
+    margin: 0.75rem 0 1rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    font-size: 0.85rem;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  figcaption {
+    margin-top: 1.5rem;
+    color: var(--sc-text-muted);
+    font-size: 0.7rem;
+    text-align: center;
+  }
+}
+
+.vimcode-architecture__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vimcode-architecture__native {
+  padding: 1.25rem;
+  border-radius: 0.2rem;
+  background: var(--sc-green-dark);
+  color: #fff;
+}
+
+.vimcode-architecture__companion {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sc-border);
+
+  p {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.vimcode-architecture__boundary,
+.vimcode-architecture__label {
+  color: inherit;
+}
+
+.vimcode-architecture__note {
+  margin: 1.25rem 0 0;
+  color: var(--sc-text-muted);
+  font-size: 0.8rem;
 }
 
 .castcue-preview {
@@ -743,7 +961,7 @@ img {
 }
 
 @media (max-width: 800px) {
-  .project-card--castcue {
+  .project-card--vimcode {
     grid-template-columns: 1fr;
     gap: 2rem;
 
@@ -1408,5 +1626,399 @@ img {
   .site-footer__bottom {
     align-items: center;
     text-align: center;
+  }
+}
+
+// Shared editorial shell for engineering case studies. Product content stays in pages.
+.case-study {
+  padding-bottom: 6rem;
+  background: var(--sc-surface);
+}
+
+.case-study__hero {
+  padding-block: clamp(3rem, 6vw, 6rem) 4rem;
+
+  h1 {
+    margin: 1.5rem 0 1rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+}
+
+.case-study__back {
+  display: inline-block;
+  padding-block: 0.75rem;
+  color: var(--sc-green-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.case-study__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  .section-heading__eyebrow {
+    margin: 0;
+  }
+}
+
+.case-study__title {
+  max-width: 45rem;
+  margin: 0;
+  color: var(--sc-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.3;
+}
+
+.case-study__summary {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  color: var(--sc-text-muted);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.case-study__positioning {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  color: var(--sc-green-dark);
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.case-study__snapshot {
+  margin: 1rem 0 0;
+  color: var(--sc-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.case-study__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--sc-border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+}
+
+.case-study__body {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid var(--sc-border);
+}
+
+.case-study__nav {
+  position: sticky;
+  top: 2rem;
+  padding-top: 2rem;
+
+  p {
+    margin: 0 0 0.75rem;
+    color: var(--sc-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.7rem 0;
+    color: var(--sc-green-dark);
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+}
+
+.case-study__content {
+  min-width: 0;
+  color: var(--sc-text-muted);
+  line-height: 1.8;
+
+  h2 {
+    margin: 0 0 1.5rem;
+    color: var(--sc-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  h3 {
+    margin: 2rem 0 0.75rem;
+    color: var(--sc-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+  }
+
+  strong {
+    color: var(--sc-text);
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  li + li {
+    margin-top: 0.65rem;
+  }
+}
+
+.case-study__section {
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.case-study__callout {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--sc-green);
+  background: var(--sc-bg);
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}
+
+.case-study__cards,
+.case-diagram__lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.case-study__cards {
+  margin-bottom: 1.5rem;
+
+  > div {
+    padding: 1.25rem;
+    border: 1px solid var(--sc-border);
+    border-radius: 0.4rem;
+  }
+
+  h3 {
+    margin-top: 0;
+  }
+
+  ul {
+    margin-bottom: 0;
+  }
+}
+
+.case-study__screenshot {
+  margin: 2rem 0 0;
+
+  a {
+    display: block;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sc-border);
+    border-radius: 0.4rem;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+}
+
+.case-diagram {
+  margin: 2rem 0;
+  color: var(--sc-text);
+
+  h3 {
+    margin: 0 0 1rem;
+    color: inherit;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    font-size: 0.85rem;
+  }
+
+  li {
+    padding-block: 0.5rem;
+  }
+
+  strong {
+    color: inherit;
+  }
+
+  li span {
+    display: block;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    color: var(--sc-text-muted);
+    font-size: 0.8rem;
+  }
+}
+
+.case-diagram__native,
+.case-diagram__web {
+  padding: 1.5rem;
+  border: 1px solid var(--sc-border);
+  border-radius: 0.4rem;
+}
+
+.case-diagram__native {
+  background: var(--sc-green-dark);
+  color: #fff;
+}
+
+.case-diagram__web {
+  background: var(--sc-bg);
+}
+
+.case-diagram .case-diagram__boundary {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--sc-green);
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.case-study__evidence {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+
+  article {
+    padding: 1.5rem;
+    border-left: 3px solid var(--sc-green);
+    background: var(--sc-bg);
+  }
+
+  h3 {
+    margin-top: 0.5rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.case-study__evidence-label {
+  color: var(--sc-green-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.case-study__note {
+  font-size: 0.9rem;
+}
+
+.case-study__contact {
+  padding-top: 4rem;
+
+  .case-study__back {
+    display: block;
+    width: fit-content;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .case-study__body {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .case-study__nav {
+    position: static;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--sc-border);
+
+    ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .case-study__hero {
+    padding-top: 2rem;
+  }
+
+  .case-study__cards,
+  .case-diagram__lanes {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .case-study__section {
+    padding-block: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button--text span,
+  .contact__link span,
+  .site-nav a,
+  .site-footer__nav a,
+  .site-footer__social a,
+  .project-link {
+    transition: none;
+  }
+
+  .button--primary:hover,
+  .button--text:hover span,
+  .contact__link:hover span {
+    transform: none;
   }
 }

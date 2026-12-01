@@ -3,6 +3,11 @@
     id="top"
     class="site-shell"
   >
+    <a
+      href="#main-content"
+      class="skip-link"
+    >Skip to content</a>
+
     <header class="site-header">
       <div class="site-container site-header__inner">
         <a
@@ -22,15 +27,18 @@
           class="site-nav"
           aria-label="Primary navigation"
         >
-          <NuxtLink to="#work">Work</NuxtLink>
-          <NuxtLink to="#services">Services</NuxtLink>
-          <NuxtLink to="#about">About</NuxtLink>
-          <NuxtLink to="#contact">Contact</NuxtLink>
+          <NuxtLink to="/#work">Work</NuxtLink>
+          <NuxtLink to="/#services">Capabilities</NuxtLink>
+          <NuxtLink to="/#about">About</NuxtLink>
+          <NuxtLink to="/#contact">Contact</NuxtLink>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main
+      id="main-content"
+      tabindex="-1"
+    >
       <slot />
     </main>
 
@@ -52,7 +60,7 @@
             </a>
 
             <p class="site-footer__tagline">
-              Independent software studio building thoughtful software.
+              The independent practice of a senior full-stack/backend engineer.
             </p>
           </div>
 
@@ -60,9 +68,9 @@
             class="site-footer__nav"
             aria-label="Footer navigation"
           >
-            <a href="#work">Work</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
+            <a href="/#work">Work</a>
+            <a href="/#services">Capabilities</a>
+            <a href="/#about">About</a>
             <a href="mailto:hello@sugacoded.app">Contact</a>
           </nav>
 

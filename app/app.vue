@@ -1,10 +1,14 @@
 <script setup lang="ts">
-const title = 'SugaCoded'
-const description = 'Senior full-stack product development, SaaS engineering, and focused business websites.'
+const route = useRoute()
+const title = computed(() => typeof route.meta.title === 'string' ? route.meta.title : 'SugaCoded')
+const description = computed(() => typeof route.meta.description === 'string'
+  ? route.meta.description
+  : 'Senior full-stack and backend engineering. Substantial software, thoughtful architecture, and independent product development.')
 const siteUrl = 'https://sugacoded.app'
 const socialImage = `${siteUrl}/og-image.png`
+const canonicalUrl = computed(() => `${siteUrl}${route.path.replace(/\/+$/, '')}`)
 
-useHead({
+useHead(() => ({
   htmlAttrs: {
     lang: 'en'
   },
@@ -15,11 +19,12 @@ useHead({
       href: '/favicon.ico'
     },
     {
+      key: 'canonical',
       rel: 'canonical',
-      href: siteUrl
+      href: canonicalUrl.value
     }
   ]
-})
+}))
 
 useSeoMeta({
   title,
@@ -28,7 +33,7 @@ useSeoMeta({
   ogType: 'website',
   ogTitle: title,
   ogDescription: description,
-  ogUrl: siteUrl,
+  ogUrl: canonicalUrl,
   ogImage: socialImage,
 
   twitterCard: 'summary_large_image',
@@ -39,6 +44,7 @@ useSeoMeta({
 </script>
 
 <template>
+  <NuxtRouteAnnouncer />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
