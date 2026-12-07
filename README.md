@@ -59,8 +59,10 @@ Pushes are validated with linting, type checking, and a production build before 
 ## Engineering portfolio
 
 The homepage introduces the individual engineer behind SugaCoded and links to
-selected projects. `/work/vimcode` is the first engineering case study. Both routes
-are prerendered while deployment retains the complete Nuxt `.output`.
+selected projects. The LangLife article at `/work/langlife` follows a lost Android upload
+acknowledgement. The VimCode article at `/work/vimcode` covers submission identity,
+persistence and account-scoped writes. Both articles and the homepage are prerendered.
+Deployment retains the complete Nuxt `.output`.
 
 For future case studies:
 

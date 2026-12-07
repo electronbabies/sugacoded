@@ -21,8 +21,8 @@ const stack = ['Neovim / Lua', 'PHP / Laravel', 'MySQL', 'Nuxt 4 / Vue 3', 'Type
 <template>
   <EngineeringCaseStudy
     project="VimCode"
-    title="Reliable developer practice inside real Neovim."
-    summary="A working internal challenge runner, a local-first result store, and an account-backed web companion. The engineering focus: keep results trustworthy as files change, saves fail, and independent components evolve."
+    title="What should a saved result mean after the code changes?"
+    summary="A developer can submit an unsaved buffer and keep editing. VimCode freezes the submission against its challenge revision, so a failed save can be retried without scoring a different edit."
     status="In development"
     :stack="stack"
     :sections="sections"
@@ -32,7 +32,7 @@ const stack = ['Neovim / Lua', 'PHP / Laravel', 'MySQL', 'Nuxt 4 / Vue 3', 'Type
         Use AI to become more productive. Use VimCode to keep your skills sharp.
       </p>
       <p class="case-study__snapshot">
-        Engineering snapshot · <time datetime="2026-11-23">23 November 2026</time>
+        Original engineering snapshot · <time datetime="2026-11-23">23 November 2026</time>
       </p>
     </template>
 
@@ -371,10 +371,17 @@ const stack = ['Neovim / Lua', 'PHP / Laravel', 'MySQL', 'Nuxt 4 / Vue 3', 'Type
         and neither award certifies language mastery, editing efficiency, or
         keyboard proficiency.
       </p>
+      <h3>Internal build update · <time datetime="2026-12-07">7 December 2026</time></h3>
+      <p>
+        The subsequent internal build includes JavaScript comprehension and repair exercises.
+        A separate multi-file exercise checks a declared edit across files and verifies that
+        protected content is preserved. That bounded check lets a developer navigate a small
+        project inside Neovim. It does not establish that arbitrary implementations are equivalent.
+      </p>
       <h3>Planned capabilities</h3>
       <ul>
         <li>Automatic native synchronization with an explicit user-controlled connection.</li>
-        <li>Language/framework mastery, comprehension, and diagnose/fix/defend assessment.</li>
+        <li>Broader language and framework coverage, and assessment of engineering reasoning.</li>
         <li>AI-assisted weakness detection and verified challenge generation.</li>
         <li>Context-aware Vim coaching and coding-specific keyboard training.</li>
         <li>Adaptive retention and richer achievements, including calibrated Gold/Platinum progression.</li>

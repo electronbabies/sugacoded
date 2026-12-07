@@ -83,7 +83,7 @@ definePageMeta({
           <a href="#langlife">
             <strong>LangLife <span aria-hidden="true">↓</span></strong>
             <span>Android, API &amp; study interface</span>
-            <small>In development</small>
+            <small>In development · Case study available</small>
           </a>
           <a href="#vimcode">
             <strong>VimCode <span aria-hidden="true">↓</span></strong>
@@ -170,6 +170,13 @@ definePageMeta({
                   Japanese NLP
                 </span>
               </div>
+
+              <NuxtLink
+                to="/work/langlife"
+                class="project-link"
+              >
+                Read LangLife case study <span aria-hidden="true">→</span>
+              </NuxtLink>
 
               <a
                 href="https://langlife.sugacoded.app"

@@ -17,6 +17,7 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': { prerender: true },
+    '/work/langlife': { prerender: true },
     '/work/vimcode': { prerender: true }
   },
 
