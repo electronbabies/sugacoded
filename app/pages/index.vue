@@ -1,9 +1,65 @@
+<script setup lang="ts">
+const featuredProjects = [
+  {
+    id: 'langlife',
+    number: '01',
+    name: 'LangLife',
+    category: 'Japanese in context',
+    lead: 'Turn a sign you couldn’t read today into words you’ll recognize next time.',
+    current: 'In the working build, a learner takes a photo on Android. AI-powered OCR turns the Japanese into text they can study, from a single word to the grammar of a whole sentence.',
+    direction: 'Saved vocabulary and sentences come back for personalized review. Broader grammar coverage and public access are planned.',
+    image: '/langlife-encounter.webp',
+    width: 1448,
+    height: 1086,
+    alt: 'A phone framing a Japanese shop sign that reads “open for business”.',
+    caption: 'Concept illustration · A Japanese shop sign',
+    previewUrl: 'https://langlife.sugacoded.app'
+  },
+  {
+    id: 'vimcode',
+    number: '02',
+    name: 'VimCode',
+    category: 'Developer training',
+    lead: 'Use AI to become more productive. Use VimCode to keep your skills sharp.',
+    current: 'The internal trainer builds Neovim fluency with exercises like renaming a function across files. Developers make the edit, check that unrelated code is untouched and revisit the result in their local history.',
+    direction: 'The broader curriculum we’re planning is about engineering judgment: reading unfamiliar code, writing and debugging it, and deciding in review which AI suggestions to keep.',
+    image: '/vimcode-neovim-practice.svg',
+    width: 512,
+    height: 384,
+    alt: 'The Neovim cursor rests on forEach in a Vue form. Its busy flag resets before the asynchronous writes finish.',
+    caption: 'Lesson concept · Debugging an async Vue form',
+    previewUrl: 'https://vimcode.sugacoded.app'
+  }
+]
+
+const commercialProjects = [
+  {
+    id: 'social-rotation',
+    number: '03',
+    name: 'Social Rotation',
+    category: 'Social media automation',
+    description: 'A scheduling tool for teams that publish recurring content. Organize posts into buckets and rotate them across social platforms without rebuilding the calendar each week.',
+    url: 'https://my.socialrotation.app/login',
+    linkText: 'Social Rotation sign-in'
+  },
+  {
+    id: 'reviewly',
+    number: '04',
+    name: 'Reviewly.ai',
+    category: 'Review management SaaS',
+    description: 'Reviewly.ai connects to Google Business Profile, automates SMS review requests and helps businesses draft replies with AI. Customers can also leave feedback by QR code or NFC tap.',
+    url: 'https://reviewly.ai',
+    linkText: 'Visit Reviewly.ai'
+  }
+]
+</script>
+
 <template>
   <div class="home">
     <section class="hero">
       <div class="site-container hero__inner">
         <div class="hero__content">
-          <span class="hero__eyebrow">Independent senior software engineer</span>
+          <span class="hero__eyebrow">Independent software company</span>
 
           <h1 class="hero__title">
             Software should solve problems,
@@ -11,9 +67,9 @@
           </h1>
 
           <p class="hero__description">
-            SugaCoded builds and maintains SaaS products, focused applications,
-            and practical business websites — with a focus on clarity,
-            usefulness, and the people actually using them.
+            SugaCoded builds tools for learning and for the work people do every day.
+            We care as much about the person using the software as the person
+            who will have to maintain it.
           </p>
 
           <div class="hero__actions">
@@ -39,7 +95,9 @@
           aria-hidden="true"
         >
           <img
-            src="/brush-stroke-s.png"
+            src="/brush-stroke-s-1200.webp"
+            width="1200"
+            height="800"
             alt=""
           >
         </div>
@@ -59,282 +117,88 @@
           </h2>
         </header>
 
-        <article class="featured-project">
+        <article
+          v-for="project in featuredProjects"
+          :id="project.id"
+          :key="project.id"
+          class="featured-project"
+        >
           <figure class="featured-project__preview">
-            <div class="featured-project__visual featured-project__visual--image">
-              <img
-                src="/langlife_main_pic.png"
-                alt="LangLife concept illustration of capturing a Japanese shop sign for language study"
-                width="1448"
-                height="1086"
-                loading="lazy"
-                decoding="async"
-                class="featured-project__image"
-              >
-
-              <span class="featured-project__number">01</span>
-            </div>
-
-            <figcaption>Product concept illustration</figcaption>
+            <img
+              :src="project.image"
+              :alt="project.alt"
+              :width="project.width"
+              :height="project.height"
+              loading="lazy"
+              decoding="async"
+              class="featured-project__image"
+            >
+            <figcaption>{{ project.caption }}</figcaption>
           </figure>
 
           <div class="featured-project__content">
             <div class="featured-project__meta">
-              <span>Contextual Japanese Learning</span>
+              <span>{{ project.number }} / {{ project.category }}</span>
+              <span>In development</span>
             </div>
 
-            <h3>LangLife</h3>
+            <h3>{{ project.name }}</h3>
 
             <p class="featured-project__lead">
-              Turn the Japanese you encounter in real life into something
-              you can actually learn from.
+              {{ project.lead }}
             </p>
 
             <p class="featured-project__description">
-              A Japanese-learning product in development, bringing together Android
-              photo capture, OCR processing, and a web study interface. Designed to
-              turn captured sentences, vocabulary, and comprehension gaps into
-              personalized review.
+              {{ project.current }}
             </p>
 
-            <div class="project-card__footer">
-              <div class="project-status">
-                <Icon name="i-lucide-rocket" />
-                <strong>In Development</strong>
-              </div>
-
-              <div class="project-card__tags">
-                <span>
-                  <Icon name="i-simple-icons-laravel" />
-                  Laravel
-                </span>
-
-                <span>
-                  <Icon name="i-simple-icons-nuxtdotjs" />
-                  Nuxt
-                </span>
-
-                <span>
-                  <Icon name="i-simple-icons-android" />
-                  Android
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-scan-text" />
-                  OCR
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-languages" />
-                  Japanese NLP
-                </span>
-              </div>
-
-              <a
-                href="https://langlife.sugacoded.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link"
-                aria-label="View the LangLife product preview"
-              >
-                View product preview
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card project-card--castcue">
-          <div class="project-card__content">
-            <div class="project-card__meta">
-              <span class="project-number">02</span>
-            </div>
-
-            <h3>CastCue</h3>
-
-            <p class="project-card__lead">
-              Should I fish this spot, and when?
+            <p class="featured-project__description">
+              {{ project.direction }}
             </p>
 
-            <p class="project-card__description">
-              An Android fishing app in development, bringing together environmental
-              conditions, scoring, tides, and hourly forecasts from providers including
-              Open-Meteo and NOAA. It scores conditions, not catch probability.
-            </p>
-
-            <p class="project-card__description">
-              Browse Fishing Locations and Spots, create and name personal Spots on
-              a map, and return to locally saved places. Light/Dark appearance and
-              location-specific data coverage support its coastal-first outlook.
-            </p>
-
-            <div class="project-card__footer">
-              <div class="project-status">
-                <Icon name="i-lucide-rocket" />
-                <strong>In Development</strong>
-              </div>
-
-              <div class="project-card__tags">
-                <span>
-                  <Icon name="i-simple-icons-android" />
-                  Android
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-plug" />
-                  Environmental APIs
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-chart-no-axes-combined" />
-                  Environmental Scoring
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-map-pin" />
-                  Personal Spot Maps
-                </span>
-              </div>
-
-              <a
-                href="https://castcue.sugacoded.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link"
-                aria-label="View the CastCue product preview"
-              >
-                View product preview
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="project-card__preview">
-            <div class="project-card__meta project-card__meta--subtitle">
-              <span>Android Fishing Application</span>
-            </div>
-
-            <figure class="castcue-preview">
-              <div class="castcue-preview__phone">
-                <img
-                  src="/castcue-hourly-dark.webp"
-                  alt="CastCue hourly forecast showing a 55 Fair condition score alongside wind, temperature, pressure, and marine guidance."
-                  width="805"
-                  height="1350"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-
-              <figcaption>Android development preview · Example conditions</figcaption>
-            </figure>
+            <a
+              v-if="project.previewUrl"
+              :href="project.previewUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link"
+            >
+              View {{ project.name }} preview
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </article>
         <div class="project-list">
-          <article class="project-card">
+          <article
+            v-for="project in commercialProjects"
+            :id="project.id"
+            :key="project.id"
+            class="project-card"
+          >
             <div class="project-card__meta">
-              <span class="project-number">03</span>
-              <span>Social Media Automation</span>
+              <span>{{ project.number }}</span>
+              <span>{{ project.category }}</span>
             </div>
 
-            <h3>Social Rotation</h3>
-
-            <p>
-              A social media SaaS for scheduling and rotating recurring content across
-              multiple platforms, with content buckets, automated publishing, custom
-              branding, and performance analytics.
-            </p>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
 
             <div class="project-card__footer">
               <div class="project-status">
-                <Icon name="i-lucide-circle-check" />
+                <Icon
+                  name="i-lucide-circle-check"
+                  aria-hidden="true"
+                />
                 <strong>Live Product</strong>
               </div>
 
-              <div class="project-card__tags">
-                <span>
-                  <Icon name="i-simple-icons-laravel" />
-                  Laravel
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-share-2" />
-                  Social APIs
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-repeat-2" />
-                  Automation
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-image" />
-                  Content Workflows
-                </span>
-              </div>
-
               <a
-                href="https://my.socialrotation.app/login"
+                :href="project.url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link"
-                aria-label="Sign in to Social Rotation"
               >
-                Product sign-in
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card__meta">
-              <span class="project-number">04</span>
-              <span>Review Management SaaS</span>
-            </div>
-
-            <h3>Reviewly</h3>
-
-            <p>
-              A Google review-management SaaS with SMS feedback requests, QR and NFC
-              collection, AI-assisted review and response workflows, and performance
-              tracking for businesses.
-            </p>
-
-            <div class="project-card__footer">
-              <div class="project-status">
-                <Icon name="i-lucide-circle-check" />
-                <strong>Live Product</strong>
-              </div>
-
-              <div class="project-card__tags">
-                <span>
-                  <Icon name="i-simple-icons-laravel" />
-                  Laravel
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-message-square-text" />
-                  Twilio
-                </span>
-
-                <span>
-                  <Icon name="i-simple-icons-google" />
-                  Google Business
-                </span>
-
-                <span>
-                  <Icon name="i-lucide-qr-code" />
-                  QR &amp; NFC
-                </span>
-              </div>
-
-              <a
-                href="https://reviewly.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link"
-                aria-label="Visit Reviewly"
-              >
-                Visit product site
+                {{ project.linkText }}
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -358,19 +222,21 @@
 
         <div class="about__content">
           <p class="about__lead">
-            SugaCoded is the independent full-stack practice of a senior software
-            engineer, built around a simple idea: understand the problem first,
-            then write the software.
+            A good tool leaves the person using it more capable. Sometimes that
+            means recognizing a word without reaching for a translation.
+            Sometimes it means spotting the flaw in a suggested fix.
           </p>
 
           <p>
-            With 20 years of professional experience, the work spans Laravel and PHP
-            backends, Nuxt and Vue frontends, APIs, automation, third-party integrations,
-            background processing, and the infrastructure that keeps products running.
+            We welcome AI in that process. Getting a quick answer is useful.
+            Being able to explain it, question it and apply it somewhere new
+            is the part we design for.
           </p>
 
           <p>
-            The approach is straightforward: build software that's understandable, maintainable, and useful. Avoid unnecessary complexity. Choose technology because it fits the problem, not because it's fashionable.
+            The same care goes into the engineering. We choose technology for the
+            problem in front of us and keep the design simple enough to understand,
+            reliable enough to depend on, and straightforward to change.
           </p>
         </div>
       </div>
@@ -381,7 +247,9 @@
     >
       <div class="site-container">
         <div class="capabilities__header">
-          <span class="section-heading__eyebrow">Capabilities</span>
+          <h2 class="section-heading__eyebrow">
+            Capabilities
+          </h2>
         </div>
 
         <div class="capabilities__grid">
@@ -443,8 +311,8 @@
 
         <div class="contact__action">
           <p>
-            SugaCoded is available for contract product development, feature work,
-            maintenance and cleanup, and focused business websites.
+            Tell us what you’re trying to build, or where the software you
+            already use is getting in the way.
           </p>
 
           <a

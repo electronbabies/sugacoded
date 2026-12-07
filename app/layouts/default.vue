@@ -3,6 +3,10 @@
     id="top"
     class="site-shell"
   >
+    <a
+      href="#main-content"
+      class="skip-link"
+    >Skip to content</a>
     <header class="site-header">
       <div class="site-container site-header__inner">
         <a
@@ -30,7 +34,10 @@
       </div>
     </header>
 
-    <main>
+    <main
+      id="main-content"
+      tabindex="-1"
+    >
       <slot />
     </main>
 
@@ -52,7 +59,7 @@
             </a>
 
             <p class="site-footer__tagline">
-              Independent software studio building thoughtful software.
+              Software for work and learning.
             </p>
           </div>
 

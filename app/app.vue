@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const title = 'SugaCoded'
-const description = 'Senior full-stack product development, SaaS engineering, and focused business websites.'
+const description = 'SugaCoded is an independent software company building tools for work and learning, from contextual Japanese study with LangLife to developer practice with VimCode.'
 const siteUrl = 'https://sugacoded.app'
 const socialImage = `${siteUrl}/og-image.png`
 
