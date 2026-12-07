@@ -10,6 +10,11 @@ SugaCoded builds custom software, web applications, mobile applications, and Saa
 
 This repository contains the source code for the SugaCoded company website.
 
+## Featured projects
+
+- [LangLife](https://langlife.sugacoded.app/) is a Japanese study product in development. The preview shows how a photo taken on Android becomes material for vocabulary and grammar review.
+- [VimCode](https://vimcode.sugacoded.app/) is a Neovim practice tool in development. Its public site includes [read-only challenge examples](https://vimcode.sugacoded.app/challenges). Developers edit and check their solutions in the private plugin.
+
 ## Tech Stack
 
 - Nuxt
